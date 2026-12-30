@@ -7,7 +7,7 @@ let deck='today', pile=[], total=0, again=new Set(), log=[], flying=false, timer
 const on=()=>!!$('#pile');
 const deal=ids=>{ clearTimeout(timer); flying=false; pile=ids||(deck==='today'?DECKS.today[1]().map(w=>w.id):shuffle(DECKS[deck][1]()).slice(0,SIZE).map(w=>w.id)); total=pile.length; again=new Set(); log=[]; };
 
-const face=(w,top)=>`<div class="fl"><div class="ff">${picQ(w)}<div class="fb1"><h2 class="word">${esc(w.w)}</h2><div class="syl">${esc(w.syl).replace(/·/g,' · ')} <span class="small">${esc(w.pos)}</span></div><p class="hintf">${ICON('flip')}Tap to see the meaning</p></div></div>
+const face=(w,top)=>`<div class="fl"><div class="ff">${picQ(w)}<div class="fb1">${big(w)}<div class="syl">${esc(w.syl).replace(/·/g,' · ')} <span class="small">${esc(w.pos)}</span></div><p class="hintf">${ICON('flip')}Tap to see the meaning</p></div></div>
   <div class="ff bk" ${top?'aria-hidden="true"':''}><p class="bw">${esc(w.w)}</p><p class="mean">${esc(w.m)}</p>${bn(w)}<p class="cap">${sent(w)}</p><div class="trick"><b>${w.src==='I'?'Spelling trick':'Memory trick'}:</b> ${esc(w.t)}</div></div></div>`;
 
 PAGES.stack=function(){ stop(); if(!pile.length||!pile.every(i=>BY[i])) deal();

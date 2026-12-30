@@ -127,11 +127,12 @@ const picQ = w => pic(w).replace(/aria-label="[^"]*"/,'aria-label="Picture clue"
 const sent = w => esc(w.s).replace(/\*([^*]+)\*/,'<mark>$1</mark>');
 const cloze = w => esc(w.s).replace(/\*([^*]+)\*/,'<mark>&nbsp;_____&nbsp;</mark>');
 const plain = w => w.s.replace(/\*/g,'');
+const big = w => `<h2 class="word" style="--n:${Math.max(...w.w.split(/[\s-]/).map(x=>x.length))}">${esc(w.w)}</h2>`; // long words shrink to fit, never break
 const srcName = w => w.src==='I'?`IELTS listening: ${w.cat}`:'Word Smart';
 const bn = w => st.set.bangla&&w.b?`<div class="bn" lang="bn">${esc(w.b)}</div>`:'';
 function card(w){
   return `<article class="wc"><div class="wl"><div class="pile">${pic(w)}</div><p class="cap">${sent(w)}</p></div><div class="wr">
-  <h2 class="word">${esc(w.w)}</h2><div class="syl">${esc(w.syl).replace(/·/g,' · ')} <span class="small">${esc(w.pos)}</span></div>
+  ${big(w)}<div class="syl">${esc(w.syl).replace(/·/g,' · ')} <span class="small">${esc(w.pos)}</span></div>
   <div class="row" style="margin-top:12px"><button class="btn alt" data-say="${esc(w.w)}">${ICON('vol')}Hear it</button><button class="btn alt" data-say="${esc(w.w)}" data-slow="1">${ICON('slow')}Slowly</button><button class="btn alt" data-say="${esc(plain(w))}">${ICON('quote')}Sentence</button></div>
   <p class="mean">${esc(w.m)}</p>${bn(w)}
   <div class="trick"><b>${w.src==='I'?'Spelling trick':'Memory trick'}:</b> ${esc(w.t)}</div>
@@ -189,7 +190,7 @@ function play(list, opts){
       say(w.w); return;
     }
     if(q.k==='spell'||q.k==='hole') return typed(q,w,el);
-    const T={mean:['What does this word mean?',`<h2 class="word">${esc(w.w)}</h2><button class="btn alt" data-say="${esc(w.w)}">${ICON('vol')}Hear it</button>`,x=>x.m],
+    const T={mean:['What does this word mean?',`${big(w)}<button class="btn alt" data-say="${esc(w.w)}">${ICON('vol')}Hear it</button>`,x=>x.m],
       gap:['Which word completes the sentence?',picQ(w)+`<p class="cap">${cloze(w)}</p>`,x=>x.w],
       hear:['Listen. What does the word mean?',`<button class="btn bigplay" data-say="${esc(w.w)}">${ICON('vol')}Play the word</button>`,x=>x.m]}[q.k];
     const f=T[2], o=choices(w,f,q.k!=='gap');
@@ -325,7 +326,7 @@ const PAGES={
     const L=learned(), box=[0,0,0]; L.forEach(w=>{const b=st.w[w.id].b; box[b<2?0:b<3?1:2]++;}); const E=st.exams.slice(-8), days=Array.from({length:14},(_,i)=>addD(today(),i-13)), mx=Math.max(1,...days.map(d=>st.days[d]||0));
     app.innerHTML=`${top_('h-prog','progress',L.length?`${L.length} words learned, ${W.length-L.length} to go`:'Your progress starts today',`<div class="nums"><div><b>${box[0]}</b>new in memory</div><div><b>${box[1]}</b>getting strong</div><div><b>${box[2]}</b>long-term</div><div><b>${L.filter(w=>w.src==='I').length}</b>of ${IE.length} IELTS</div><div><b>${L.filter(w=>w.src==='W').length}</b>of ${WS.length} Word Smart</div></div>`)}
     <section class="band"><div class="two"><div><h2>Questions answered, last 14 days</h2><div class="hist">${days.map(d=>`<div>${st.days[d]||''}<i style="height:${(st.days[d]||0)/mx*82}%"></i></div>`).join('')}</div><div class="lbl">${days.map(d=>`<span>${pd(d).getDate()}</span>`).join('')}</div></div><div><h2>Exam scores</h2>${E.length?`<div class="hist">${E.map(x=>{const p=Math.round(x.right/x.total*100);return `<div>${p}%<i style="height:${p*.82}%;${p>=80?'':'background:var(--coral)'}"></i></div>`}).join('')}</div><div class="lbl">${E.map(x=>`<span>${pd(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`).join('')}</div><p class="small" style="margin-top:12px">Scores of 80% or more are a pass.</p>`:'<p>Your first weekly exam score will appear here.</p>'}</div></div></section>
-    <section class="band mist"><h2>Keep your progress safe</h2><p>Download a backup file to keep an extra copy, or to move your progress to a phone or another computer.</p><div class="row"><button class="btn" id="ex">Download backup</button><label class="btn alt" for="im">Restore a backup<input type="file" id="im" accept=".json" style="position:absolute;opacity:0;width:1px"></label><button class="btn quiet" id="rs">Start over</button></div></section>`;
+    <section class="band mist"><h2>Keep your progress safe</h2><p>Progress is saved only in this browser, and clearing the browser deletes it. Download a backup each week. You can also use it to move to a phone or another computer.</p><div class="row"><button class="btn" id="ex">Download backup</button><label class="btn alt" for="im">Restore a backup<input type="file" id="im" accept=".json" style="position:absolute;opacity:0;width:1px"></label><button class="btn quiet" id="rs">Start over</button></div></section>`;
     $('#ex').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'})); a.download=`word-journey-${today()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
     $('#im').onchange=async e=>{ try{ const o=JSON.parse(await e.target.files[0].text()); if(o.v!==1||!o.w||!Array.isArray(o.lessons)||!o.set) throw 0; st={...fresh(),...o,set:{...fresh().set,...o.set}}; clean(st); save(); toast('Backup restored.'); PAGES.progress(); }catch{ toast('That file is not a Word journey backup.'); } };
     let sure=false; $('#rs').onclick=e=>{ if(!sure){sure=true;e.target.textContent='Press again to erase all progress';setTimeout(()=>{sure=false;if(e.target.isConnected)e.target.textContent='Start over';},4000);return;} st=fresh(); save(); location.hash='#home'; };
@@ -348,5 +349,6 @@ function match(ids){
 function route(){ stop(); const p=location.hash.slice(1), k=Object.hasOwn(PAGES,p)?p:'home'; $$('nav a').forEach(a=>{const on=a.hash==='#'+k; a.classList.toggle('on',on); on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');}); $('nav').classList.remove('open'); PAGES[k](); scrollTo(0,0); }
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue&&!live){ try{st=clean(JSON.parse(e.newValue));route();}catch{} } });
+try{ ['word-journey-github','word-journey-github-mark'].forEach(k=>localStorage.removeItem(k)); }catch{} // GitHub saving was removed: forget any stored key
 { const a=JSON.stringify(st); if(JSON.stringify(clean(st))!==a) save(); }
 route();
