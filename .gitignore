@@ -1,0 +1,30 @@
+# Source books: copyrighted or private, not needed by the website
+*.pdf
+*.doc
+*.docx
+
+# Personal progress and backups
+progress.json
+word-journey-*.json
+
+# Keys and secrets
+.env
+.env.*
+*.key
+*.pem
+*token*
+
+# Local tool settings
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.vscode/
+.idea/
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.log

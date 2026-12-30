@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word journey</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff5a3c'/><path d='M7 9l4 14 5-11 5 11 4-14' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="stack.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffd23f"/><path d="M0 28q12-10 22-3t18-5v8a12 12 0 0 1-12 12H12A12 12 0 0 1 0 28z" fill="#0b7f86"/><path d="M8 10l5 15 7-12 7 12 5-15" fill="none" stroke="#e8431f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Word journey</a>
+  <nav aria-label="Main">
+    <a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Today</a>
+    <a href="#stack"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>Stack</a>
+    <a href="#practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Practice</a>
+    <a href="#games"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.8 2a2.6 2.6 0 0 1-4.4.6L14.500 15h-5l-1.900 2.600A2.600 2.600 0 0 1 3.200 17l-.8-2A5 5 0 0 1 7 8zM8 10.200v3M6.500 11.700h3M16 11.700h.1"/></svg>Games</a>
+    <a href="#plan" class="x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3.500v4M16 3.500v4M8 14h3"/></svg>Plan</a>
+    <a href="#mistakes" class="x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/></svg>Mistakes</a>
+    <a href="#words" class="x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg>All words</a>
+    <a href="#progress" class="x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9.500"/></svg>Progress</a>
+    <button class="more" type="button" onclick="this.parentNode.classList.toggle('open')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This site needs JavaScript turned on.</noscript>
+<script src="words.js"></script>
+<script src="scenes.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="practice.js"></script>
+<script src="stack.js"></script>
+<script src="autosave.js"></script>
+</body>
+</html>
